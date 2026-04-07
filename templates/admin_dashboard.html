@@ -1,0 +1,50 @@
+{# templates/admin_dashboard.html #}
+{% extends "layout.html" %}
+
+{% block title %}Админ-панель - МУП 'Предприятие'{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4 text-primary">Админ-панель</h2>
+    <p class="lead">Добро пожаловать, {{ current_user.username }}!</p> {# Отображаем имя вошедшего админа #}
+
+    <h3 class="mt-4 text-secondary">Общая статистика:</h3>
+    <div class="row">
+         <div class="col-md-6 mb-3">
+              <div class="card text-center border-0 shadow-sm">
+                  <div class="card-body">
+                       <h5 class="card-title text-primary">Всего пользователей</h5>
+                       {# TODO: Убедитесь, что total_users передается из routes.py #}
+                       <p class="card-text display-4 text-accent-color">{{ total_users if total_users is not none else 'N/A' }}</p>
+                       {# TODO: Ссылка на список пользователей (если реализован) #}
+                       {# <a href="#" class="btn btn-primary btn-sm">Подробнее</a> #}
+                   </div>
+               </div>
+          </div>
+         <div class="col-md-6 mb-3">
+             <div class="card text-center border-0 shadow-sm">
+                 <div class="card-body">
+                     <h5 class="card-title text-primary">Новые заявки (Контакты)</h5>
+                     {# TODO: Убедитесь, что total_contact_requests передается из routes.py #}
+                     <p class="card-text display-4 text-accent-color">{{ total_contact_requests if total_contact_requests is not none else 'N/A' }}</p>
+                     {# Ссылка на список заявок контактов #}
+                     <a href="{{ url_for('admin_list_contact_requests') }}" class="btn btn-primary btn-sm">Просмотр заявок</a>
+                 </div>
+             </div>
+         </div>
+         {# TODO: Добавить другие блоки статистики, если нужны #}
+    </div>
+
+    {# TODO: Добавить секции с последними активностями или графиками #}
+
+    <h3 class="mt-5 text-secondary">Инструменты администрирования:</h3>
+    <div class="list-group">
+         {# TODO: Добавить ссылки на управление другими сущностями (товарами, категориями, сотрудниками и т.д.), если эти маршруты будут реализованы #}
+         <a href="{{ url_for('admin_list_contact_requests') }}" class="list-group-item list-group-item-action">Просмотреть все заявки с сайта Контакты</a>
+         {# Пример ссылки на управление товарами (если реализован) #}
+         {# <a href="#" class="list-group-item list-group-item-action">Управление товарами</a> #}
+         {# Пример ссылки на управление категориями (если реализован) #}
+         {# <a href="#" class="list-group-item list-group-item-action">Управление категориями</a> #}
+         {# TODO: Добавить ссылки на управление другими сущностями (пользователями, клиентами, сотрудниками и т.д.) #}
+    </div>
+
+{% endblock %}

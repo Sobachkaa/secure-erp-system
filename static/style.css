@@ -1,0 +1,366 @@
+/* static/style.css */
+
+/* --- Цветовая палитра (современная, профессиональная) --- */
+:root {
+    --primary-color: #0056b3; /* Основной синий (чуть темнее Bootstrap primary) */
+    --secondary-color: #6c757d; /* Серый Bootstrap */
+    --accent-color: #28a745; /* Зеленый акцент (успех, экология) */
+    --dark-background: #343a40; /* Темный фон (футер) */
+    --light-background: #f8f9fa; /* Светлый фон */
+    --text-color: #212529; /* Основной цвет текста */
+    --light-text: #ffffff; /* Белый текст на темном фоне */
+    --border-color: #dee2e6; /* Цвет границ */
+    --card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Более выраженная тень для карточек */
+    --link-color: var(--primary-color); /* Цвет ссылок по умолчанию */
+    --link-hover-color: var(--dark-background); /* Цвет ссылок при наведении */
+}
+
+/* --- Общие стили и типографика --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* Системные шрифты для современного вида */
+    background-color: var(--light-background); /* Светлый фон основной страницы */
+    color: var(--text-color); /* Основной цвет текста */
+    min-height: 100vh; /* Минимальная высота всего body */
+    position: relative; /* Для позиционирования футера внизу */
+    padding-bottom: 180px; /* Отступ снизу для футера (настроить по высоте футера) */
+}
+
+/* Стиль для ссылок по умолчанию */
+a {
+    color: var(--link-color);
+    text-decoration: none; /* Убираем подчеркивание по умолчанию */
+    transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out; /* Плавный переход */
+}
+
+a:hover {
+    color: var(--link-hover-color);
+    text-decoration: underline; /* Показываем подчеркивание при наведении */
+}
+
+/* Навбар */
+.navbar {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Легкая тень под навигацией */
+    /* Цвет navbar установлен в layout.html с помощью bg-primary */
+}
+
+/* Переопределим цвет ссылок в навбаре на темном фоне */
+.navbar-dark .navbar-nav .nav-link {
+     color: var(--light-text);
+     font-weight: 500; /* Полужирный шрифт */
+}
+.navbar-dark .navbar-nav .nav-link:hover {
+     color: var(--accent-color); /* Акцентный цвет при наведении */
+}
+
+/* Отступ сверху для основного контента под фиксированной навигацией */
+.main-content-container { /* Новый класс для контейнера контента */
+     margin-top: 80px; /* Отступ сверху (примерная высота навбара) */
+     margin-bottom: 40px; /* Отступ снизу */
+}
+
+
+/* Заголовки секций */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color); /* Заголовки основным цветом текста */
+    margin-bottom: 1.5rem; /* Отступы в rem */
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color); /* Линия под заголовком */
+    font-weight: 600; /* Полужирный шрифт */
+}
+
+/* Переопределим цвет заголовка главной страницы, если он display-4 */
+h1.display-4 {
+    color: var(--primary-color); /* Главный заголовок основным синим */
+    font-weight: 700; /* Жирный шрифт */
+    border-bottom: none; /* Уберем линию */
+    padding-bottom: 0;
+}
+
+
+/* Карточки */
+.card {
+    margin-bottom: 1.5rem; /* Отступ снизу */
+    border: 1px solid var(--border-color); /* Вернем тонкую границу */
+    box-shadow: var(--card-shadow); /* Тень карточки */
+    border-radius: 0.5rem; /* Скругление углов */
+}
+
+.card-title {
+    color: var(--primary-color); /* Заголовок карточки основным синим */
+    font-size: 1.25rem; /* Размер шрифта */
+    font-weight: 600; /* Полужирный */
+     margin-bottom: 1rem; /* Отступ под заголовком карточки */
+}
+
+/* Цвет для ключевых цифр (если используются display-4) */
+.display-4 {
+    color: var(--accent-color); /* Акцентный цвет */
+    font-weight: 700; /* Жирный */
+}
+
+.list-group-item {
+    border-radius: 0.25rem; /* Скругленные углы элементов списка */
+    margin-bottom: 0.5rem; /* Отступ между элементами списка */
+    border: 1px solid var(--border-color); /* Граница */
+    background-color: #fff; /* Фон */
+}
+
+.list-group-item:last-child {
+    margin-bottom: 0; /* Уберем отступ у последнего элемента списка */
+}
+
+
+/* Table styles */
+.table {
+    margin-top: 1.5rem; /* Отступ сверху */
+    /* Уберем стандартные границы таблицы, если не нужны */
+    /* border: none; */
+}
+
+.table th, .table td {
+    /* border-top: 1px solid var(--border-color); */ /* Тонкая граница сверху */
+    /* border-bottom: 1px solid var(--border-color); */ /* Тонкая граница снизу */
+    padding: 0.75rem; /* Отступы в ячейках */
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--primary-color); /* Более толстая линия под заголовками таблицы */
+    font-weight: 600; /* Полужирный шрифт */
+    color: var(--primary-color); /* Цвет заголовков таблицы */
+}
+
+/* Стили для флэш-сообщений */
+.alert {
+    margin-top: 1.5rem; /* Отступ сверху */
+    margin-bottom: 1.5rem; /* Отступ снизу */
+    border-radius: 0.25rem; /* Скругление */
+}
+
+
+/* --- Стили для каталога товаров --- */
+
+/* Заголовок карточки со списком категорий */
+.category-list-card .card-header {
+    background-color: var(--dark-background); /* Темный фон */
+    color: var(--light-text); /* Белый текст */
+    font-weight: 600; /* Полужирный */
+    border-top-left-radius: 0.5rem; /* Скругление углов */
+    border-top-right-radius: 0.5rem;
+}
+
+/* Пункт категории в списке */
+.category-item {
+    position: relative; /* Важно для позиционирования выпадающего списка товаров */
+    padding: 12px 15px; /* Отступы */
+    border-bottom: 1px solid var(--border-color); /* Граница между категориями */
+    cursor: pointer; /* Курсор */
+    background-color: #fff; /* Белый фон */
+    color: var(--text-color); /* Цвет текста */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Плавный переход */
+     border-radius: 0; /* Уберем скругление, если он в list-group-flush */
+}
+
+/* Скругление для первого и последнего элемента list-group-flush */
+.list-group-flush .category-item:first-child {
+    border-top-left-radius: 0 !important; /* Убираем скругление сверху */
+    border-top-right-radius: 0 !important;
+}
+.list-group-flush .category-item:last-child {
+    border-bottom-left-radius: 0.5rem !important; /* Скругление снизу */
+    border-bottom-right-radius: 0.5rem !important;
+    border-bottom: none; /* Убираем нижнюю границу */
+}
+
+
+/* Ссылка внутри пункта категории */
+.category-item a {
+    text-decoration: none; /* Убираем подчеркивание */
+    color: var(--text-color); /* Цвет текста ссылки */
+    display: block; /* Блочный элемент */
+    padding-right: 20px; /* Отступ справа */
+    font-weight: normal; /* Нормальный шрифт */
+}
+
+/* Эффект наведения на пункт категории */
+.category-item:hover {
+    background-color: var(--primary-color); /* Основной синий при наведении */
+    color: var(--light-text); /* Белый текст при наведении */
+    text-decoration: none; /* Без подчеркивания при наведении на сам пункт */
+}
+
+.category-item:hover a {
+     color: var(--light-text); /* Цвет ссылки тоже белый при наведении */
+     text-decoration: none; /* Без подчеркивания при наведении */
+}
+
+
+/* Стили для выпадающего списка товаров при наведении */
+.product-list-on-hover {
+    display: none; /* Изначально список скрыт */
+    position: absolute; /* Позиционируем абсолютно */
+    top: 0; /* Выравниваем верхний край */
+    left: 100%; /* Размещаем справа */
+    z-index: 1000; /* Поверх другого контента */
+    background-color: #fff; /* Белый фон */
+    border: 1px solid var(--border-color); /* Граница */
+    box-shadow: var(--card-shadow); /* Тень */
+    padding: 10px; /* Отступы */
+    min-width: 300px; /* Минимальная ширина */
+    max-height: 350px; /* Высота */
+    overflow-y: auto; /* Скролл */
+    list-style: none; /* Без маркеров */
+    margin: 0; /* Без внешних отступов */
+    border-radius: 0.5rem; /* Скругление */
+}
+
+/* Показываем список товаров при наведении на родительский .category-item */
+.category-item:hover > .product-list-on-hover {
+    display: block;
+}
+
+/* Стили для отдельных товаров в выпадающем списке */
+.product-list-on-hover li {
+    padding: 8px 0; /* Отступы */
+    border-bottom: 1px dashed var(--border-color); /* Пунктирная граница */
+    font-size: 0.95em; /* Размер шрифта */
+    color: var(--text-color); /* Цвет текста */
+}
+
+.product-list-on-hover li:last-child {
+    border-bottom: none; /* Убираем границу у последнего элемента */
+}
+
+.product-list-on-hover li a {
+     color: var(--text-color); /* Цвет текста товара по умолчанию */
+     padding: 0; /* Убираем лишние отступы */
+     display: inline; /* Строчной элемент */
+     font-weight: normal; /* Нормальный шрифт */
+     text-decoration: none; /* Без подчеркивания */
+}
+
+.product-list-on-hover li a:hover {
+    color: var(--primary-color); /* Цвет при наведении */
+    text-decoration: underline; /* Показываем подчеркивание при наведении */
+}
+
+.product-list-on-hover li span.price {
+     color: var(--accent-color); /* Цвет стоимости акцентный */
+     font-weight: bold; /* Жирная цена */
+     margin-left: 5px; /* Отступ слева */
+}
+
+/* Стили для картинок товаров в выпадающем списке */
+.product-list-on-hover li img {
+    width: 40px; /* Размер картинки */
+    height: auto;
+    margin-right: 10px;
+    vertical-align: middle; /* Выравнивание по вертикали */
+    border: 1px solid var(--border-color); /* Легкая рамка */
+    border-radius: 0.25rem; /* Скругление */
+}
+
+/* --- Адаптивность для каталога (мобильные устройства) --- */
+@media (max-width: 767.98px) { /* Для экранов меньше md */
+    .category-item {
+         position: static; /* Снимаем абсолютное позиционирование */
+         cursor: default; /* Курсор по умолчанию */
+         padding-right: 15px; /* Возвращаем стандартный отступ */
+         background-color: var(--dark-background); /* Темный фон остается */
+         color: var(--light-text); /* Светлый текст остается */
+    }
+
+    .category-item:hover {
+         background-color: var(--dark-background); /* Убираем фон при наведении на мобильных */
+         color: var(--light-text); /* Цвет текста остается */
+    }
+
+    .category-item a {
+        color: var(--light-text); /* Цвет ссылки остается */
+    }
+    .category-item:hover a {
+        color: var(--accent-color); /* Акцентный цвет при наведении (если есть JS для hover) */
+    }
+
+
+    .category-item .product-list-on-hover {
+        position: static; /* Снимаем абсолютное позиционирование */
+        display: none; /* Скрываем список по умолчанию. НУЖЕН JS ДЛЯ РАСКРЫТИЯ ПО КЛИКУ */
+        width: 100%;
+        max-height: none; /* Убираем ограничение по высоте */
+        border: none; /* Убираем границы и тень */
+        box-shadow: none;
+        padding: 0 15px; /* Добавляем отступы слева/справа */
+         margin-top: 10px; /* Отступ сверху */
+         background-color: #f8f9fa; /* Легкий фон для подсписка */
+         list-style: inside; /* Вернем маркеры для удобства на мобильных */
+         color: var(--text-color); /* Цвет текста */
+    }
+
+     .product-list-on-hover li {
+         border-bottom: none; /* Уберем пунктирную границу */
+         padding: 3px 0; /* Уменьшим отступы */
+     }
+
+     .product-list-on-hover li a {
+         color: var(--text-color); /* Цвет ссылки */
+         font-weight: normal;
+     }
+     .product-list-on-hover li span.price {
+          color: var(--text-color); /* Цвет стоимости */
+          font-weight: normal;
+     }
+
+
+     .category-item:hover > .product-list-on-hover {
+         display: none; /* На маленьких экранах он не показывается по hover, только по JS клику */
+     }
+
+     /* TODO: Добавить JS для раскрытия списка по клику на категорию на мобильных */
+
+}
+
+/* --- Футер стили --- */
+footer {
+    /* Стили для футера уже в layout.html */
+    /* Здесь можно добавить дополнительные стили, если нужно */
+    /* position: absolute; */ /* Если нужен футер приклеенный к низу экрана */
+    /* bottom: 0; */
+    width: 100%;
+    background-color: var(--dark-background); /* Цвет фона */
+    color: var(--light-text); /* Цвет текста */
+    font-size: 0.9rem; /* Размер шрифта в футере */
+}
+
+footer h5 {
+    color: var(--accent-color); /* Заголовки в футере акцентным цветом */
+    font-weight: 700; /* Жирный */
+    margin-bottom: 1.5rem; /* Отступ снизу */
+     border-bottom: none; /* Уберем линию */
+     padding-bottom: 0;
+}
+
+footer a {
+    color: var(--light-text); /* Ссылки в футере белые */
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--accent-color); /* Ссылки в футере акцентные при наведении */
+    text-decoration: underline;
+}
+
+footer .list-unstyled li p {
+     margin-bottom: 0.5rem; /* Уменьшим отступ между пунктами списка */
+}
+
+
+/* Выделенный адрес в футере */
+footer .text-info {
+    color: var(--accent-color) !important; /* Акцентный цвет для адреса, !important для переопределения */
+    font-weight: 700 !important; /* Жирный шрифт */
+}
+
+/* Копирайт строка в футере */
+footer .text-center.p-3 {
+     background-color: rgba(0, 0, 0, 0.3); /* Цвет фона строки копирайта */
+}

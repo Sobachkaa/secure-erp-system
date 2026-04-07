@@ -1,0 +1,116 @@
+{# templates/company/contacts.html #}
+{# Этот шаблон наследует базовый макет layout.html #}
+{% extends "layout.html" %}
+
+{# Определяем заголовок страницы #}
+{% block title %}Контакты - МУП 'Предприятие'{% endblock %}
+
+{# Определяем содержимое основного блока контента #}
+{% block content %} {# <-- Начало блока content #}
+    <h1 class="mb-4 text-center text-primary">Контакты</h1> {# Заголовок по центру с основным цветом #}
+    <p class="lead text-center text-muted mb-5">Свяжитесь с нами любым удобным способом или оставьте заявку.</p> {# Подзаголовок #}
+
+
+    <div class="row">
+        {# Левая колонка с контактной информацией и графиком работы #}
+        <div class="col-md-6 mb-4">
+            {# Карточка с контактной информацией #}
+            <div class="card border-0 shadow-sm h-100"> {# border-0 убирает рамку, shadow-sm добавляет тень, h-100 для равной высоты в row #}
+                <div class="card-body">
+                    <h5 class="card-title text-primary mb-3"><i class="bi bi-info-circle me-2"></i> Контактная информация</h5> {# Заголовок с цветом и иконкой #}
+                    {# Реальные контактные данные (пример) #}
+                    <p class="card-text fs-5"><i class="bi bi-telephone me-2 text-success"></i> <strong>Телефон:</strong> <a href="tel:+71234567890" class="text-decoration-none text-dark">+7 (123) 456-78-90</a></p> {# Пример с телефоном, без подчеркивания #}
+                    <p class="card-text fs-5"><i class="bi bi-envelope me-2 text-success"></i> <strong>Email:</strong> <a href="mailto:info@mup-example.ru" class="text-decoration-none text-dark">info@mup-example.ru</a></p> {# Пример с Email, без подчеркивания #}
+                    <p class="card-text fs-5"><i class="bi bi-geo-alt me-2 text-success"></i> <strong>Адрес офиса:</strong> г. Ижевск, ул. Ленина, д. 136</p> {# Пример адреса #}
+                    {# TODO: Добавить другие контактные данные (факс, соцсети, если применимо) #}
+                     <p class="card-text fs-5"><i class="bi bi-printer me-2 text-success"></i> <strong>Факс:</strong> +7 (123) 456-78-99</p>
+                     {# TODO: Ссылки на соцсети #}
+                </div>
+            </div>
+        </div>
+
+        {# Правая колонка с картой и графиком работы #}
+        <div class="col-md-6 mb-4">
+             {# Карточка с графиком работы #}
+            <div class="card border-0 shadow-sm h-100"> {# h-100 для равной высоты в row #}
+                 <div class="card-body">
+                     <h5 class="card-title text-primary mb-3"><i class="bi bi-clock me-2"></i> График работы</h5> {# Иконка с цветом #}
+                     <p class="card-text fs-5">Дни и часы работы: **Пн-Пт: 9:00 - 18:00**</p> {# Жирный текст #}
+                     <p class="card-text fs-5">Перерыв: **13:00 - 14:00**</p> {# Жирный текст #}
+                     <p class="card-text fs-5"><i class="bi bi-calendar-check me-2 text-success"></i> Суббота, Воскресенье: **Выходные**</p> {# Пример с иконкой и жирным текстом #}
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    {# Секция с картой - в отдельном ряду для лучшего отображения #}
+     <div class="row mb-4"> {# mb-4 - отступ снизу #}
+         <div class="col-12"> {# Полная ширина #}
+             <div class="card border-0 shadow-sm">
+                 <div class="card-body">
+                      <h5 class="card-title text-primary mb-3"><i class="bi bi-geo-alt me-2"></i> Мы на карте</h5> {# Иконка с цветом #}
+                      {# TODO: Вставьте сюда код интерактивной карты (Яндекс.Карты, Google Maps). Например, iframe. #}
+                     <div class="embed-responsive embed-responsive-16by9" style="height: 400px; width: 100%; border-radius: 5px; overflow: hidden;"> {# Bootstrap классы для адаптивного iframe, задаем высоту #}
+                         {# Пример вставки карты с Яндекс.Карты (нужно получить код на сайте Яндекса) #}
+                         {# <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AКОД_ВАШЕЙ_КАРТЫ&source=constructor" width="100%" height="400" frameborder="0" class="embed-responsive-item"></iframe> #}
+                         <div style="background-color: #e9ecef; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%;">
+                             <p>Место для интерактивной карты</p>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+
+    <div class="row justify-content-center mt-4"> {# justify-content-center центрирует колонку #}
+        <div class="col-md-8"> {# Колонку меньшей ширины для центрирования формы #}
+             <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary mb-3"><i class="bi bi-envelope-at me-2"></i> Оставить заявку / Связаться с нами</h5> {# Иконка с цветом #}
+                    <p class="card-text text-muted">Заполните форму, и мы свяжемся с вами в ближайшее время для уточнения деталей.</p> {# Текст тусклым цветом #}
+                    {# Форма заявки Flask-WTF #}
+                    <form method="POST"> {# Используем метод POST #}
+                         {{ form.hidden_tag() }} {# Добавляет CSRF токен #}
+
+                         <div class="mb-3">
+                             {{ form.name.label(class="form-label") }} {# Метка поля #}
+                             {{ form.name(class="form-control", placeholder="Введите ваше имя или название организации") }} {# Поле ввода #}
+                             {% for error in form.name.errors %} {# Отображение ошибок валидации #}
+                                 <span class="text-danger">{{ error }}</span>
+                             {% endfor %}
+                         </div>
+
+                          <div class="mb-3">
+                             {{ form.phone.label(class="form-label") }}
+                             {{ form.phone(class="form-control", placeholder="Введите ваш контактный телефон") }}
+                              {% for error in form.phone.errors %}
+                                 <span class="text-danger">{{ error }}</span>
+                             {% endfor %}
+                         </div>
+
+                          <div class="mb-3">
+                             {{ form.email.label(class="form-label") }}
+                             {{ form.email(class="form-control", placeholder="Введите ваш Email (опционально)") }}
+                              {% for error in form.email.errors %}
+                                 <span class="text-danger">{{ error }}</span>
+                             {% endfor %}
+                         </div>
+
+                          <div class="mb-3">
+                             {{ form.message.label(class="form-label") }}
+                             {{ form.message(class="form-control", placeholder="Опишите вашу задачу и укажите интересующие товары/услуги") }}
+                              {% for error in form.message.errors %}
+                                 <span class="text-danger">{{ error }}</span>
+                             {% endfor %}
+                         </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button> {# Кнопка отправки, сделаем большой #}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %} {# <-- Конец блока content #}

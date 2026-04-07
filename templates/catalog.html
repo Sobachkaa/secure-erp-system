@@ -1,0 +1,110 @@
+{# templates/catalog.html #}
+{% extends "layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %} {# <-- Начало блока content #}
+<div class="row">
+    {# Левая колонка - Список категорий #}
+    <div class="col-md-4">
+        <div class="card mb-4 border-0 shadow-sm category-list-card"> {# Добавим класс для стилизации из CSS #}
+            <div class="card-header bg-dark text-white"> {# Фон и текст заголовка #}
+                Список категорий товаров
+            </div>
+            <div class="list-group list-group-flush">
+                {% for category in categories %}
+                    {# Каждая категория - это пункт списка. При наведении на него будет показываться список товаров #}
+                    {# Класс category-item используется для CSS эффекта наведения #}
+                    <div class="category-item list-group-item">
+                         {# Ссылка для названия категории (куда она ведет? Пока заглушка или на этот же каталог с фильтром) #}
+                         <a href="#">{{ category.nazvanie_kategorii }}</a>
+                        {# Скрытый список товаров внутри категории #}
+                        <ul class="product-list-on-hover list-unstyled"> {# list-unstyled убирает маркеры списка #}
+                            {% for product in categories_with_products.get(category, []) %} {# Ищем товары для этой категории #}
+                                <li>
+                                    {# TODO: Добавить картинку товара в выпадающий список #}
+                                     {% if product.image %} {# Проверяем, есть ли у товара имя файла картинки #}
+                                         {# Используем url_for('uploaded_file', filename=product.image) для получения адреса картинки #}
+                                         <img src="{{ url_for('uploaded_file', filename=product.image) }}" class="img-thumbnail me-2" alt="{{ product.nazvanie_tovara }}" style="width: 40px; height: auto;"> {# img-thumbnail для легкой рамки, me-2 для отступа справа #}
+                                     {% endif %}
+
+                                    {# Ссылка на детальную страницу товара #}
+                                    {# TODO: Убедитесь, что маршрут 'view_tovar' существует и корректно принимает tovar_id #}
+                                    <a href="{{ url_for('view_tovar', tovar_id=product.kod_tovara) }}" class="text-dark">{{ product.nazvanie_tovara }}</a>
+                                     - <span class="price">{{ "%.2f" | format(product.stoimost_tovara) }} руб.</span> {# Используем класс price для стилизации стоимости #}
+                                </li>
+                            {% else %} {# <-- Если в категории нет товаров #}
+                                <li class="text-muted">Нет товаров в этой категории.</li> {# Текст тусклым цветом #}
+                            {% endfor %} {# <-- Закрытие цикла по товарам #}
+                        </ul>
+                    </div>
+                {% else %} {# <-- Если нет ни одной основной категории #}
+                    <div class="list-group-item text-muted">Нет основных категорий.</div> {# Текст тусклым цветом #}
+                {% endfor %} {# <-- Закрытие цикла по категориям #}
+            </div>
+        </div>
+
+        {# Секция "Популярные категории" #}
+        {% if popular_categories %}
+        <div class="card mb-4 border-0 shadow-sm"> {# Добавим стили карточки #}
+            <div class="card-header bg-dark text-white"> {# Фон и текст заголовка #}
+                Популярные категории
+            </div>
+            <div class="list-group list-group-flush">
+                 {% for category in popular_categories %}
+                    {# TODO: Ссылка на страницу популярной категории (возможно, тот же каталог с фильтром) #}
+                    <a href="#" class="list-group-item list-group-item-action text-dark">{{ category.nazvanie_kategorii }}</a> {# Цвет ссылки #}
+                 {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+         {# Другие разделы из примера сайта (можно сделать как карточки) #}
+         <div class="card mb-4 border-0 shadow-sm"> {# Добавим стили карточки #}
+            <div class="card-header bg-dark text-white"> {# Фон и текст заголовка #}
+                Разделы сайта
+            </div>
+            <div class="list-group list-group-flush">
+                 {# Ссылки на публичные страницы #}
+                 <a href="{{ url_for('index') }}" class="list-group-item list-group-item-action text-dark">Главная</a>
+                 <a href="{{ url_for('about') }}" class="list-group-item list-group-item-action text-dark">О компании</a>
+                 <a href="{{ url_for('contacts') }}" class="list-group-item list-group-item-action text-dark">Контакты</a>
+                  {# TODO: Если добавлена страница "Бизнес-процецессы" #}
+                  {# <a href="{{ url_for('how_we_work') }}" class="list-group-item list-group-item-action text-dark">Бизнес-процессы</a> #}
+                 {# TODO: Возможно, другие разделы, как на nsk-electro #}
+                 <a href="#" class="list-group-item list-group-item-action text-dark">Услуги и сервисы</a> {# TODO: Ссылка на услуги #}
+                 <a href="#" class="list-group-item list-group-item-action text-dark">Статьи</a> {# TODO: Ссылка на статьи #}
+            </div>
+        </div>
+
+    </div>
+
+    {# Правая колонка - Основной контент #}
+    <div class="col-md-8">
+        <h1 class="mb-4 text-primary">Каталог энергоэффективных решений</h1> {# Изменен заголовок #}
+        <p class="lead">В нашем каталоге представлены товары, которые помогут вам снизить энергопотребление и повысить эффективность ваших систем. Выберите категорию слева, чтобы увидеть список доступных товаров. При наведении на категорию, вы увидите список товаров из нее. Для оформления заявки, пожалуйста, перейдите на страницу <a href="{{ url_for('contacts') }}">Контакты</a>.</p>
+        {# Здесь можно разместить слайдер, баннеры, избранные товары или другой контент #}
+        {# TODO: Добавить контент для правой колонки - например, избранные товары или акции #}
+         <div class="row mt-5">
+              <div class="col-md-6 mb-4">
+                   <div class="card border-0 shadow-sm">
+                       <div class="card-body">
+                            <h5 class="card-title text-success"><i class="bi bi-star me-2"></i> Избранный товар</h5>
+                            <p class="card-text">Описание избранного товара или акционного предложения.</p>
+                       </div>
+                   </div>
+              </div>
+              <div class="col-md-6 mb-4">
+                   <div class="card border-0 shadow-sm">
+                       <div class="card-body">
+                            <h5 class="card-title text-success"><i class="bi bi-info-circle me-2"></i> Как выбрать товар?</h5>
+                            <p class="card-text">Краткая информация или ссылка на статью/руководство по выбору товаров.</p>
+                       </div>
+                   </div>
+              </div>
+         </div>
+
+    </div>
+</div>
+
+{% endblock %} {# <-- Конец блока content #}

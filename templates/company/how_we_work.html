@@ -1,0 +1,105 @@
+{# templates/company/how_we_work.html #}
+{% extends "layout.html" %}
+
+{% block title %}Бизнес-процессы - МУП 'Предприятие'{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Как мы работаем</h1>
+
+    <section class="mb-4">
+        <h3>Процесс работы с клиентами по услугам (Энергоаудит, Внедрение):</h3>
+        <div class="row"> {# Используем Bootstrap Grid для расположения шагов #}
+            <div class="col-md-6 col-lg-4 mb-3"> {# Каждая колонка - один шаг #}
+                <div class="card h-100"> {# h-100 для равной высоты карточек #}
+                    <div class="card-body text-center"> {# text-center для выравнивания содержимого по центру #}
+                        <div class="display-4 text-primary mb-3">1</div> {# Номер шага, text-primary для цвета #}
+                        <h5 class="card-title">Оформление заявки</h5>
+                        <p class="card-text">Вы обращаетесь к нам удобным способом (через форму на сайте, по телефону, Email) с описанием вашей задачи или потребности.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-primary mb-3">2</div>
+                        <h5 class="card-title">Анализ и Предложение</h5>
+                        <p class="card-text">Наш специалист связывается с вами для уточнения деталей, анализирует вашу ситуацию и формирует техническое или коммерческое предложение.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-primary mb-3">3</div>
+                        <h5 class="card-title">Заключение договора</h5>
+                        <p class="card-text">После согласования условий и предложений, мы заключаем официальный договор на оказание услуг.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-primary mb-3">4</div>
+                        <h5 class="card-title">Выполнение работ</h5>
+                        <p class="card-text">Мы проводим необходимые работы: энергетическое обследование, замеры, расчеты, проектирование, монтаж оборудования и т.д., согласно условиям договора.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                         <div class="display-4 text-primary mb-3">5</div>
+                        <h5 class="card-title">Составление отчета</h5>
+                        <p class="card-text">По итогам выполненных работ формируется подробный отчет с результатами аудита, анализами и рекомендациями.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                         <div class="display-4 text-primary mb-3">6</div>
+                        <h5 class="card-title">Сдача-приемка работ</h5>
+                        <p class="card-text">Мы предоставляем вам готовый отчет и акты выполненных работ. После вашего ознакомления и принятия, проект считается завершенным.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-4"> {# mt-4 - отступ сверху #}
+        <h3>Процесс покупки товаров:</h3>
+         <p>Если вы хотите приобрести товары из нашего каталога, процесс выглядит следующим образом:</p>
+         <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-success mb-3">1</div> {# text-success для другого цвета #}
+                        <h5 class="card-title">Выбор товаров</h5>
+                        <p class="card-text">Выбираете нужные товары в нашем <a href="{{ url_for('list_goods') }}">каталоге</a>.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-success mb-3">2</div>
+                        <h5 class="card-title">Оформление заявки</h5>
+                        <p class="card-text">Оставляете заявку через форму на странице <a href="{{ url_for('contacts') }}">Контакты</a>, указывая интересующие вас товары и их количество в поле сообщения.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-success mb-3">3</div>
+                        <h5 class="card-title">Обработка и отгрузка</h5>
+                        <p class="card-text">Наш менеджер обрабатывает вашу заявку, согласовывает детали, и мы готовим товары к оплате и отгрузке.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# TODO: Добавить другие разделы или ссылки #}
+
+{% endblock %}

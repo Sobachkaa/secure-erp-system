@@ -1,0 +1,68 @@
+{# templates/view_tovar.html #}
+{# Этот шаблон наследует базовый макет layout.html #}
+{% extends "layout.html" %}
+
+{# Определяем заголовок страницы с названием товара #}
+{% block title %}{{ tovar.nazvanie_tovara }} - МУП 'Предприятие'{% endblock %}
+
+{# Определяем содержимое основного блока контента #}
+{% block content %} {# <-- Начало блока content #}
+
+    <div class="row">
+        {# Левая колонка для изображения товара #}
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 d-flex justify-content-center align-items-center"> {# Центрируем содержимое карточки #}
+                 <div class="card-body">
+                    {% if tovar.image %} {# Проверяем, есть ли у товара картинка #}
+                         {# Используем url_for('uploaded_file', filename=tovar.image) для получения адреса картинки #}
+                         {# img-fluid для адаптивности, rounded для скругления, max-height для ограничения размера #}
+                         <img src="{{ url_for('uploaded_file', filename=tovar.image) }}" class="img-fluid rounded" alt="{{ tovar.nazvanie_tovara }}" style="max-height: 400px;">
+                    {% else %} {# Если картинки нет, показываем заглушку #}
+                         {# Заглушка Placeholder #}
+                         <img src="https://via.placeholder.com/400x400?text=Нет+изображения" class="img-fluid rounded" alt="Нет изображения">
+                    {% endif %}
+                 </div>
+            </div>
+        </div>
+
+        {# Правая колонка для информации о товаре #}
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    {# Название товара #}
+                    <h1 class="card-title text-primary mb-3">{{ tovar.nazvanie_tovara }}</h1> {# Заголовок с основным цветом #}
+
+                    {# Категория товара (опционально) #}
+                    {% if tovar.category %}
+                        <p class="text-muted mb-3"><strong>Категория:</strong> {{ tovar.category.nazvanie_kategorii }}</p> {# Текст тусклым цветом #}
+                    {% endif %}
+
+                    {# Стоимость товара #}
+                    <h4 class="text-success mb-4">{{ "%.2f" | format(tovar.stoimost_tovara) }} руб.</h4> {# Стоимость акцентным цветом, жирным #}
+
+                    {# Описание товара #}
+                    <h5 class="text-accent-color mb-3">Описание:</h5> {# Заголовок описания с акцентным цветом #}
+                    {% if tovar.opisanie_tovara %}
+                         <p class="card-text">{{ tovar.opisanie_tovara }}</p>
+                    {% else %}
+                         <p class="card-text text-muted">Описание товара отсутствует.</p>
+                    {% endif %}
+
+                    {# TODO: Кнопка "Оформить заявку" или "Добавить в корзину" (если она реализована) #}
+                    {# Для упрощенного сайта, просто ссылка на контакты с упоминанием товара #}
+                     <div class="mt-4"> {# Отступ сверху #}
+                          <a href="{{ url_for('contacts') }}" class="btn btn-primary btn-lg">Оформить заявку на этот товар</a> {# Большая синяя кнопка #}
+                     </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# TODO: Секция "Похожие товары" или другие блоки (опционально) #}
+
+    <div class="mt-4"> {# Отступ сверху #}
+        <p><a href="{{ url_for('list_goods') }}">← Вернуться к каталогу товаров</a></p> {# Ссылка назад #}
+    </div>
+
+{% endblock %} {# <-- Конец блока content #}
